@@ -1,45 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:provider/provider.dart';
 
+import 'core/routes.dart';
 import 'core/theme.dart';
-import 'widgets/page_body.dart';
+import 'data/backend.dart';
+import 'screens/client/home_screen.dart';
+import 'screens/owner/login_screen.dart';
+import 'screens/owner/owner_home_screen.dart';
+import 'services/booking_service.dart';
+import 'widgets/not_found_screen.dart';
 
 class SetPointApp extends StatelessWidget {
-  const SetPointApp({super.key});
+  const SetPointApp({super.key, required this.backend, this.clock});
+
+  final Backend backend;
+
+  /// Relógio injetável (usado nos testes).
+  final DateTime Function()? clock;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'SetPoint',
-      debugShowCheckedModeBanner: false,
-      theme: buildSetPointTheme(),
-      locale: const Locale('pt', 'BR'),
-      supportedLocales: const [Locale('pt', 'BR')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: const _WelcomeScreen(),
-    );
-  }
-}
-
-/// Tela provisória enquanto as funcionalidades são desenvolvidas.
-class _WelcomeScreen extends StatelessWidget {
-  const _WelcomeScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('SetPoint')),
-      body: PageBody(
-        child: Column(
-          children: [
-            const SizedBox(height: 48),
-            const Icon(Icons.sports_tennis, size: 72, color: kSetPointGreen),
-            const SizedBox(height: 16),
-            Text('SetPoint', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            const Text('Agendamento de quadras de tênis — em construção.'),
-          ],
+    return MultiProvider(
+      providers: [
+        Provider<Backend>.value(value: backend),
+        Provider<BookingService>(
+          create: (_) => BookingService(
+            courts: backend.courts,
+            bookings: backend.bookings,
+            auth: backend.auth,
+            clock: clock,
+          ),
         ),
+      ],
+      child: MaterialApp(
+        title: 'SetPoint',
+        debugShowCheckedModeBanner: false,
+        theme: buildSetPointTheme(),
+        locale: const Locale('pt', 'BR'),
+        supportedLocales: const [Locale('pt', 'BR')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        initialRoute: AppRoutes.home,
+        routes: {
+          AppRoutes.home: (_) => const HomeScreen(),
+          AppRoutes.ownerLogin: (_) => const OwnerLoginScreen(),
+          AppRoutes.owner: (_) => const OwnerHomeScreen(),
+        },
+        onUnknownRoute: (_) =>
+            MaterialPageRoute(builder: (_) => const NotFoundScreen()),
       ),
     );
   }
