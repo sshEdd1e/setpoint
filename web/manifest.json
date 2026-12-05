@@ -1,0 +1,12 @@
+{
+  "name": "SetPoint",
+  "short_name": "SetPoint",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2E7D32",
+  "description": "Agendamento de quadras de tênis",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}

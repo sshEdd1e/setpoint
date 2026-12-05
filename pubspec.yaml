@@ -1,0 +1,27 @@
+name: setpoint
+description: "SetPoint - sistema web para agendamento de quadras de tênis (CSI405 - UFOP)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  provider: ^6.1.2
+  shared_preferences: ^2.3.0
+  firebase_core: ">=3.6.0 <5.0.0"
+  firebase_auth: ">=5.3.0 <7.0.0"
+  cloud_firestore: ">=5.4.0 <7.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
+
+flutter:
+  uses-material-design: true
