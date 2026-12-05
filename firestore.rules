@@ -1,0 +1,86 @@
+rules_version = '2';
+
+// Regras de segurança do SetPoint (RNF02 / risco R02).
+// Papéis: PROPRIETÁRIO (documento em owners/{uid}) e CLIENTE (login anônimo
+// automático; o cliente não cria conta).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/owners/$(request.auth.uid));
+    }
+
+    function validBooking(data) {
+      return data.keys().hasAll(['courtId', 'courtName', 'date', 'hour',
+                                 'clientName', 'clientPhone', 'clientKey',
+                                 'price', 'status', 'createdAtMs'])
+        && data.clientName is string && data.clientName.size() >= 5
+        && data.clientName.size() <= 80
+        && data.clientPhone is string && data.clientPhone.matches('^[0-9]{10,11}$')
+        && data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.hour is int && data.hour >= 0 && data.hour <= 23;
+    }
+
+    // Proprietários: cadastrados manualmente no console do Firebase.
+    match /owners/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Quadras: qualquer pessoa consulta; só o proprietário altera.
+    match /courts/{courtId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Travas de horário: sem dados pessoais, usadas para disponibilidade.
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.clientKey == request.auth.uid
+        && slotId == request.resource.data.courtId + '_' +
+                     request.resource.data.date + '_' +
+                     string(request.resource.data.hour)
+        && getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.bookingId)).data.status == 'active';
+      allow delete: if isOwner() || (signedIn() && resource.data.clientKey == request.auth.uid);
+      allow update: if false;
+    }
+
+    // Limite de 2 reservas por telefone por dia (RN02).
+    match /dailyLimits/{limitId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.count is int
+        && request.resource.data.count >= 0
+        && request.resource.data.count <= 2;
+      allow delete: if isOwner();
+    }
+
+    // Reservas: contêm dados pessoais (LGPD) — leitura só do próprio
+    // cliente ou do proprietário.
+    match /bookings/{bookingId} {
+      allow read: if isOwner()
+        || (signedIn() && resource.data.clientKey == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.clientKey == request.auth.uid
+        && request.resource.data.status == 'active'
+        && validBooking(request.resource.data)
+        && existsAfter(/databases/$(database)/documents/slots/$(request.resource.data.courtId + '_' + request.resource.data.date + '_' + string(request.resource.data.hour)));
+
+      // Cliente só pode cancelar a própria reserva; proprietário pode cancelar qualquer uma.
+      allow update: if (isOwner()
+          || (signedIn() && resource.data.clientKey == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'cancelledAtMs'])
+        && request.resource.data.status == 'cancelled';
+
+      allow delete: if false;
+    }
+  }
+}
