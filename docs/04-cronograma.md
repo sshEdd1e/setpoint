@@ -140,6 +140,8 @@ gantt
     Entrega no Moodle            :milestone, m8, 2026-12-06, 0d
 ```
 
+![Cronograma no Jira](image.png)
+
 ## 6. Caminho crítico
 
 **A01 → A05 → A06 → A14 → A15 → A19 → A20 → A24 → A25 → A26**
