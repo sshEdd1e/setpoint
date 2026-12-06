@@ -1,0 +1,31 @@
+name: CI
+
+# Garantia da qualidade: a cada push/PR o código é analisado, testado e
+# compilado para web (Plano de Gerenciamento da Qualidade, métricas M1–M3).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Instalar dependências
+        run: flutter pub get
+
+      - name: Análise estática
+        run: flutter analyze --no-fatal-infos
+
+      - name: Testes automatizados
+        run: flutter test
+
+      - name: Build web
+        run: flutter build web --release
