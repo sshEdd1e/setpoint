@@ -6,6 +6,7 @@ import 'core/routes.dart';
 import 'core/theme.dart';
 import 'data/backend.dart';
 import 'screens/client/home_screen.dart';
+import 'screens/client/my_bookings_screen.dart';
 import 'screens/owner/login_screen.dart';
 import 'screens/owner/owner_home_screen.dart';
 import 'services/booking_service.dart';
@@ -43,6 +44,7 @@ class SetPointApp extends StatelessWidget {
         initialRoute: AppRoutes.home,
         routes: {
           AppRoutes.home: (_) => const HomeScreen(),
+          AppRoutes.myBookings: (_) => const MyBookingsScreen(),
           AppRoutes.ownerLogin: (_) => const OwnerLoginScreen(),
           AppRoutes.owner: (_) => const OwnerHomeScreen(),
         },
