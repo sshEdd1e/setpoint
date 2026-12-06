@@ -3,7 +3,7 @@
 **Universidade Federal de Ouro Preto – UFOP · ICEA · DECSI**
 **CSI405 – Gerência de Projetos de Software · Prof. Igor Muzetti Pereira · 2026/2**
 **Equipe:** Edson Paschoal Neto, Erick Yuri Coura Paiva Rodrigues, Gabriel Soares Avelino, Iasmin Lessa Ghirlinzone e Vitor Gomes Ferreira
-**Repositório:** https://github.com/USUARIO/setpoint  ← *substituir pelo link real*
+**Repositório:** https://github.com/sshEdd1e/setpoint
 
 ---
 
