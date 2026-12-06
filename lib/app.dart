@@ -6,6 +6,8 @@ import 'core/routes.dart';
 import 'core/theme.dart';
 import 'data/backend.dart';
 import 'screens/client/home_screen.dart';
+import 'screens/owner/login_screen.dart';
+import 'screens/owner/owner_home_screen.dart';
 import 'services/booking_service.dart';
 import 'widgets/not_found_screen.dart';
 
@@ -41,6 +43,8 @@ class SetPointApp extends StatelessWidget {
         initialRoute: AppRoutes.home,
         routes: {
           AppRoutes.home: (_) => const HomeScreen(),
+          AppRoutes.ownerLogin: (_) => const OwnerLoginScreen(),
+          AppRoutes.owner: (_) => const OwnerHomeScreen(),
         },
         onUnknownRoute: (_) =>
             MaterialPageRoute(builder: (_) => const NotFoundScreen()),
