@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import '../../core/routes.dart';
 import '../../data/backend.dart';
 import '../../widgets/feedback.dart';
+import 'bookings_tab.dart';
 import 'courts_tab.dart';
+import 'reports_tab.dart';
 
 /// Painel do proprietário: quadras, agendamentos e relatórios.
 /// Só é exibido para quem fez login como proprietário.
@@ -70,17 +72,7 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
               ),
             ),
             body: const TabBarView(
-              children: [
-                CourtsTab(),
-                EmptyState(
-                  icon: Icons.construction,
-                  message: 'Consulta de agendamentos em desenvolvimento.',
-                ),
-                EmptyState(
-                  icon: Icons.construction,
-                  message: 'Relatórios em desenvolvimento.',
-                ),
-              ],
+              children: [CourtsTab(), BookingsTab(), ReportsTab()],
             ),
           ),
         );
