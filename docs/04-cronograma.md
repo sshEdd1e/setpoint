@@ -6,7 +6,7 @@
 ## 1. Premissas
 
 - Janela do projeto: **12/10/2026 a 04/12/2026** (8 semanas, S1–S8); reserva de tempo em **05 e 06/12** (≈ 40 h).
-- Capacidade: 5 integrantes × 10 h/semana = **50 h por semana**, **400 h** no total (80 h por pessoa).
+- Capacidade: 5 integrantes × **10 h/semana em média** = 50 h por semana em média, **400 h** no total (**80 h por pessoa**). A carga de cada integrante varia de semana para semana conforme as atividades atribuídas; picos são compensados em semanas de menor carga (por exemplo, semanas de prova), mantendo o total de 80 h por pessoa.
 - Feriados: 12/10, 02/11 e 20/11. Provas: 27/10 e 04/12. Entregas da disciplina: 30/10.
 - Entrega do trabalho: **06/12/2026** (Moodle). Apresentações: **11/12 e 15/12/2026**.
 - Ferramentas: Trello (tarefas), GanttProject (Gantt), planilha de horas, GitHub (código).
@@ -34,7 +34,7 @@
 
 ## 3. Atividades, dependências, durações e responsáveis
 
-Dependências do tipo término-início (TI), salvo indicação.
+Dependências do tipo término-início (TI), salvo indicação. As relações início-início e término-término indicam **paralelismo planejado** (*fast tracking*): a atividade sucessora começa com parte da predecessora pronta, o que encurta o prazo em troca de algum risco de retrabalho (coberto pelo risco R05 e pela reserva de 40 h).
 
 | ID | Atividade | EAP | Horas | Início | Fim | Predecessoras | Responsáveis (horas) |
 |----|-----------|-----|------:|--------|-----|---------------|----------------------|
@@ -51,17 +51,17 @@ Dependências do tipo término-início (TI), salvo indicação.
 | A11 | Regras de agendamento e concorrência | 1.4.4 | 36 | 03/11 | 15/11 | A08, A10 | Erick (20), Vitor (16) |
 | A12 | Repositórios Firebase e modo demonstração | 1.4.5 | 16 | 10/11 | 19/11 | A11 (início-início + 1 semana) | Gabriel (16) |
 | A13 | Estrutura do app Flutter Web | 1.3.1 | 10 | 15/10 | 25/10 | A01 | Edson (10) |
-| A14 | Consulta de quadras e horários | 1.3.2 | 30 | 26/10 | 08/11 | A06, A13 | Edson (30) |
+| A14 | Consulta de quadras e horários | 1.3.2 | 30 | 26/10 | 08/11 | A13; A06 (início-início + 1 semana) | Edson (30) |
 | A15 | Formulário de agendamento e confirmação | 1.3.2 | 20 | 09/11 | 15/11 | A14, A11 (término-término) | Iasmin (8), Vitor (7), Gabriel (5) |
 | A16 | Minhas reservas (consulta e cancelamento) | 1.3.3 | 14 | 16/11 | 22/11 | A15 | Edson (14) |
 | A17 | Login do proprietário | 1.3.4 | 10 | 03/11 | 08/11 | A07, A09, A13 | Iasmin (10) |
 | A18 | Gestão de quadras (CRUD e disponibilização) | 1.3.4 | 24 | 09/11 | 22/11 | A17 | Iasmin (24) |
 | A19 | Consulta de agendamentos do proprietário | 1.3.5 | 18 | 16/11 | 27/11 | A15, A17 | Gabriel (18) |
-| A20 | Relatórios de locações | 1.3.5 | 24 | 23/11 | 01/12 | A19 | Gabriel (24) |
+| A20 | Relatórios de locações | 1.3.5 | 24 | 23/11 | 01/12 | A19 (início-início + 1 semana) | Gabriel (24) |
 | A21 | Plano de testes e critérios de aceitação | 1.5.1 | 8 | 09/11 | 15/11 | A02 | Vitor (8) |
 | A22 | Testes automatizados (unitários, widget, CI) | 1.5.2 | 20 | 16/11 | 29/11 | A11, A15, A21 | Vitor (20) |
-| A23 | Testes funcionais (BDD) e de segurança | 1.5.3 | 18 | 25/11 | 02/12 | A10, A18, A19 | Vitor (10), Erick (8) |
-| A24 | Teste de usabilidade e correções | 1.5.4 | 14 | 30/11 | 03/12 | A20, A23 | Vitor (14) |
+| A23 | Testes funcionais (BDD) e de segurança | 1.5.3 | 18 | 25/11 | 02/12 | A10, A18; A19 (término-término) | Vitor (10), Erick (8) |
+| A24 | Teste de usabilidade e correções | 1.5.4 | 14 | 30/11 | 03/12 | A20, A23 (término-término) | Vitor (14) |
 | A25 | Build e publicação da versão web | 1.6.1 | 4 | 03/12 | 03/12 | A24 | Erick (4) |
 | A26 | Documento final (PDF) e apresentação | 1.6.2 | 6 | 03/12 | 06/12 | A25 | Edson (6) |
 | | **Total** | | **400** | | | | |

@@ -10,5 +10,6 @@
 | 5 | Plano de Gerenciamento dos Riscos | [05-plano-riscos.md](05-plano-riscos.md) |
 | 6 | Plano de Gerenciamento da Qualidade | [06-plano-qualidade.md](06-plano-qualidade.md) |
 | 7 | Plano e Planilha de Custos | [07-plano-custos.md](07-plano-custos.md) · [planilha-custos.xlsx](planilha-custos.xlsx) |
+| 8 | Comunicações e Partes Interessadas (complementar) | [08-comunicacoes-partes-interessadas.md](08-comunicacoes-partes-interessadas.md) |
 
 Os números de horas e custos são os mesmos em todos os documentos: **400 h**, **R$ 13.850,00** de mão de obra e **R$ 15.543,00** de orçamento total (com 10% de contingência).

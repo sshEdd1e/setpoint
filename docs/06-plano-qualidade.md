@@ -80,6 +80,18 @@ Princípio adotado: **prevenção é mais barata que inspeção**. Por isso as r
 
 Os valores seguem a planilha de custos (testes a R$ 25,00/h; provisão de R$ 120,00 para testes de usabilidade).
 
-## 8. Melhoria contínua
+## 8. Resultados medidos até a entrega (06/12/2026)
+
+| ID | Resultado | Situação |
+|----|-----------|----------|
+| M1 | 29 testes automatizados (regras, serviço, relatórios e widgets) executados no GitHub Actions | Meta atingida (100% passando) |
+| M2 | `flutter analyze`: 0 erros e 0 avisos; apenas avisos informativos de depreciação do próprio Flutter | Meta atingida |
+| M3 | `flutter build web --release` concluído no CI | Meta atingida |
+| M4 | RN01–RN09 com ao menos um teste automatizado (RN09: `canClientCancel`) | Meta atingida |
+| M5–M13 | Sem medição registrada no repositório até a entrega | Pendente — a executar antes da apresentação; tratado como desvio pelo risco R09 |
+
+As métricas M1–M3 são verificáveis em cada execução do workflow **CI** no repositório.
+
+## 9. Melhoria contínua
 
 Defeitos e desvios são discutidos na reunião semanal (o que causou, como evitar). As lições aprendidas são registradas e consolidadas na conclusão do trabalho.
