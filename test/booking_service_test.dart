@@ -138,6 +138,28 @@ void main() {
     expect(all.any((c) => c.id == created.id), isFalse);
   });
 
+  test('cliente só cancela reserva ativa que ainda não começou (RN09)', () async {
+    final future = await book(10);
+    expect(service.canClientCancel(future), isTrue);
+    expect(
+      service.canClientCancel(future.copyWith(status: BookingStatus.cancelled)),
+      isFalse,
+    );
+    final started = Booking(
+      id: 'passada',
+      courtId: court.id,
+      courtName: court.name,
+      date: '2026-12-04',
+      hour: 8,
+      clientName: 'Ana Souza',
+      clientPhone: '31999990000',
+      clientKey: 'k',
+      price: 80,
+      createdAt: DateTime.utc(2026, 12, 1),
+    );
+    expect(service.canClientCancel(started), isFalse);
+  });
+
   test('login do proprietário', () async {
     await expectLater(
       () => backend.signInOwner('admin@setpoint.app', 'errada'),
